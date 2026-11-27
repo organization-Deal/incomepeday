@@ -31,6 +31,7 @@ Worker ถือ URL + token ไว้ฝั่ง server เว็บเห็�
 .
 ├── public/
 │   └── index.html      หน้าเว็บทั้งหมด ไฟล์เดียวจบ ไม่มี build step
+│   └── boxing-live.html หน้าสถานะ/รายได้ตู้ชกมวยรวม รีเฟรชอัตโนมัติ
 ├── src/
 │   └── index.js        Worker: /api = ส่งต่อไป Apps Script, ที่เหลือ = เสิร์ฟ public/
 ├── wrangler.jsonc
@@ -40,6 +41,8 @@ Worker ถือ URL + token ไว้ฝั่ง server เว็บเห็�
 
 > ไฟล์ `.gs` **ไม่ต้องอยู่ใน repo นี้** — มันรันบน Apps Script ไม่ได้ deploy จาก Cloudflare
 > (ถ้าจะเก็บเวอร์ชันไว้ ให้เปลี่ยน repo เป็น **Private** ก่อน เพราะในไฟล์มี `BASE_TOKEN` ของ Lark)
+
+หน้า `/boxing-live.html` แสดงเฉพาะรหัสที่จัดประเภทเป็นตู้ชกมวยใน `public/index.html` และอ่าน API เดิมทุก 60 วินาที พร้อมแสดงเวลาที่ Apps Script ระบุในข้อมูลต้นทาง ข้อมูลหน้านี้จึงยังใหม่ได้เท่ากับรอบที่ Apps Script เขียนลง Lark; การรีเฟรชหน้าเว็บอย่างเดียวไม่ได้เร่งการดึงจากผู้ให้บริการเครื่อง.
 
 ---
 
